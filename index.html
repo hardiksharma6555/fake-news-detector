@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Verdix — Multimodal verification for newsrooms</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          serif: ['Fraunces', 'Source Serif 4', 'Georgia', 'serif'],
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+        },
+        colors: {
+          ink: {
+            900: '#0E1116',
+            850: '#13171F',
+            800: '#1A1F2A',
+            700: '#232A36',
+            600: '#2C3442',
+          },
+          fg: {
+            DEFAULT: '#E6EAF2',
+            muted: '#94A0B5',
+            warm: '#F4EEDC',
+          },
+          verdict: {
+            real: '#10B981',
+            mid: '#F59E0B',
+            fake: '#F43F5E',
+            unk: '#64748B',
+          },
+          brand: {
+            teal: '#14B8A6',
+            sky: '#38BDF8',
+          },
+        },
+        letterSpacing: { tightish: '-0.01em' },
+      },
+    },
+  };
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body {
+    background:
+      radial-gradient(1200px 600px at 50% -200px, rgba(20,184,166,0.08), transparent 60%),
+      linear-gradient(180deg, #0E1116 0%, #13171F 100%);
+    color: #E6EAF2;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  /* Notebook grid texture */
+  .grid-paper {
+    background-image:
+      linear-gradient(rgba(230,234,242,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(230,234,242,0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .grid-paper-fine {
+    background-image:
+      linear-gradient(rgba(230,234,242,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(230,234,242,0.025) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  /* Hide scrollbar in tab strip */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* Marquee */
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  .marquee-track { animation: marquee 40s linear infinite; }
+
+  /* Verdict pulse */
+  @keyframes verdict-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 currentColor; opacity: 1; }
+    50% { box-shadow: 0 0 0 6px rgba(255,255,255,0); opacity: 0.92; }
+  }
+  .verdict-pulse { animation: verdict-pulse 2.4s ease-in-out infinite; }
+
+  /* Waveform animation */
+  @keyframes wave {
+    0%, 100% { transform: scaleY(0.3); }
+    50% { transform: scaleY(1); }
+  }
+  .wave-bar { animation: wave 1.2s ease-in-out infinite; transform-origin: center; }
+
+  /* Reveal markers are no-op in this environment (keep classes harmless). */
+  .reveal { opacity: 1; }
+
+  /* Editorial paper background for methodology */
+  .paper {
+    background:
+      repeating-linear-gradient(180deg, rgba(14,17,22,0) 0 31px, rgba(14,17,22,0.04) 31px 32px),
+      #F4EEDC;
+    color: #1a1a1a;
+  }
+
+  /* Dotted connector */
+  .dotted-line {
+    background-image: linear-gradient(90deg, #2C3442 50%, transparent 50%);
+    background-size: 8px 1px;
+    background-repeat: repeat-x;
+  }
+
+  /* Selection */
+  ::selection { background: rgba(20,184,166,0.35); color: #F4EEDC; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+<script type="text/babel" src="atoms.jsx"></script>
+<script type="text/babel" src="verdict.jsx"></script>
+<script type="text/babel" src="hero.jsx"></script>
+<script type="text/babel" src="sections.jsx"></script>
+<script type="text/babel" src="app.jsx"></script>
+</body>
+</html>
